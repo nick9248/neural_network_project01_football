@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Football brain: live training</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Football brain <span>stage 1: one player, one ball, an empty goal</span></h1>
+  <div class="stats">
+    <div><label>iteration</label><b id="s-iter">0</b></div>
+    <div><label>game-steps played</label><b id="s-steps">0</b></div>
+    <div><label>steps / second</label><b id="s-sps">0</b></div>
+    <div><label>goal rate</label><b id="s-goal">n/a</b></div>
+    <div><label>random player</label><b id="s-base">n/a</b></div>
+  </div>
+</header>
+
+<div class="controls">
+  <span class="seg" id="seg-net">
+    <button data-v="actor" class="on">actor (decides)</button><button data-v="critic">critic (judges)</button>
+  </span>
+  <span class="seg" id="seg-heat">
+    <button data-v="w" class="on">weights</button><button data-v="dw">change in last iteration</button>
+  </span>
+  <label class="check"><input type="checkbox" id="det"> showcase uses mean action (no exploration noise)</label>
+</div>
+
+<main>
+  <section class="panel" id="p-match">
+    <h2>1 &middot; The match <small>one game, played live with the newest weights</small></h2>
+    <canvas id="pitch"></canvas>
+    <div class="readout">
+      <span>critic expects <b id="r-value">0.00</b> more reward</span>
+      <span>showcase goals <b id="r-goals">0 / 0</b></span>
+      <span>step <b id="r-step">0</b></span>
+    </div>
+  </section>
+
+  <section class="panel" id="p-net">
+    <h2>2 &middot; The network <small id="net-sub">every neuron, live</small></h2>
+    <canvas id="network"></canvas>
+    <div class="legend">
+      <i style="background:#4299e1"></i>neuron &lt; 0 <i style="background:#f6ad55"></i>neuron &gt; 0
+      &nbsp;&middot;&nbsp;
+      <i style="background:#4fd1c5"></i>positive weight <i style="background:#f56565"></i>negative weight
+      (thicker = bigger)
+    </div>
+  </section>
+
+  <section class="panel" id="p-heat">
+    <h2>3 &middot; The weights <small id="heat-sub"></small></h2>
+    <div id="heats"></div>
+  </section>
+
+  <section class="panel" id="p-charts">
+    <h2>4 &middot; Training results <small>one point per iteration</small></h2>
+    <div id="charts"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
